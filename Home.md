@@ -20,7 +20,9 @@ bitbake agl-demo-platform
 ```
 * After you have checked it can build the base demo fine, then add ``meta-browser`` and ``meta-openembedded/meta-gnome`` to the ``BBLAYERS`` variable of your `bblayers.conf`.
 
-* Set `CHROMIUM_GN_PATH` in your `local.conf` file to point to the directory containing the `gn` executable. For example, if you have downloaded [chromium source](https://chromium.googlesource.com/chromium/src/+/master/docs/linux_build_instructions.md) it's `/your/chromium/src/buildtools/linux64/`. Warning: the `gn` binary included in the `depot_tools` repository is just a thin python wrapper to the actual `gn` executable, be sure to use the one contained in the Chromium source instead.
+* Set `CHROMIUM_GN_PATH` in your `local.conf` file to point to the directory containing the `gn` executable. For example, if you have downloaded [chromium source](https://chromium.googlesource.com/chromium/src/+/master/docs/linux_build_instructions.md) it's `/your/chromium/src/buildtools/linux64/`. Alternatively, you can download
+it from [Igalia's server](https://tmp.igalia.com/chromium-tarballs/gn).
+  Warning: the `gn` binary included in the `depot_tools` repository is just a thin python wrapper to the actual `gn` executable, be sure to use the one contained in the Chromium source instead.
 
 * At this point, you may set `PACKAGECONFIG_pn-chromium` to `use-egl wayland disable-api-keys-info-bar` in your `local.conf` in order to get rid of the chrome warning about missing API keys.
 
