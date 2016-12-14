@@ -24,8 +24,6 @@ bitbake agl-demo-platform
 it from [Igalia's server](https://tmp.igalia.com/chromium-tarballs/gn).
   Warning: the `gn` binary included in the `depot_tools` repository is just a thin python wrapper to the actual `gn` executable, be sure to use the one contained in the Chromium source instead.
 
-* At this point, you may set `PACKAGECONFIG_pn-chromium` to `use-egl wayland disable-api-keys-info-bar` in your `local.conf` in order to get rid of the chrome warning about missing API keys.
-
 * You can now build chromium:
 ```
   bitbake chromium
