@@ -111,7 +111,7 @@ saveenv
 
 * (Re)boot your board. Once AGL & weston are started and chromium installed, open a terminal and launch chromium with the following command:
 ```
-/usr/bin/google-chrome --mash
+google-chrome --mash
 ```
 The `--mash` switch allows to run chromium's bleeding edge, tip of Chromium architectural rework, so it is possible that bugs happen. Also, in this mode, chrome runs within the so called "mash" environment, a shell for Chromium-based apps to run into. This is an in-flux, and lots of stabilization work is expected in 2017.
 
@@ -119,6 +119,6 @@ The `--mash` switch allows to run chromium's bleeding edge, tip of Chromium arch
 ```
 /usr/bin/chromium/content_shell # content_shell (software rendering)
 /usr/bin/chromium/content_shell --in-process-gpu # content_shell (accelerated rendering)
-/usr/bin/google-chrome # chrome (software rendering)
-/usr/bin/google-chrome --in-process-gpu # chrome (accelerated rendering)
+google-chrome # chrome (software rendering)
+google-chrome --in-process-gpu # chrome (accelerated rendering)
 ```
