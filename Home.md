@@ -24,6 +24,8 @@ bitbake agl-demo-platform
 it from [Igalia's server](https://tmp.igalia.com/chromium-tarballs/gn).
   Warning: the `gn` binary included in the `depot_tools` repository is just a thin python wrapper to the actual `gn` executable, be sure to use the one contained in the Chromium source instead.
 
+* Set `PACKAGECONFIG_pn-chromium` to `use-egl wayland disable-api-keys-info-bar` in your `local.conf`.
+
 * You can now build chromium:
 ```
   bitbake chromium
@@ -109,11 +111,9 @@ saveenv
 
 * (Re)boot your board. Once AGL & weston are started and chromium installed, open a terminal and launch chromium with the following command:
 ```
-/usr/bin/chromium/chrome --mash --ozone-plaform=wayland \
-                         --user-data-dir=/tmp/user-data-dir \
-                         --no-sandbox
+/usr/bin/google-chrome --mash
 ```
-`--ozone-plaform=wayland` may be optional, depending on your build configuration. The `--user-data-dir` switch avoids a warning due to the fact that the AGL demo runs as root. If `--no-sandbox` is used, chrome will display a warning message at startup. This switch may also be needed because setuid sandboxing does not work yet with Mus and current kernel for AGL master does not support user namespaces (see [Linux sandboxing](https://chromium.googlesource.com/chromium/src/+/master/docs/linux_sandboxing.md) for details). The `--mash` switch allows to run chromium's bleeding edge, tip of Chromium architectural rework, so it is possible that bugs happen. Also, in this mode, chrome runs within the so called "mash" environment, a shell for Chromium-based apps to run into. This is an in-flux, and lots of stabilization work is expected in 2017.
+The `--mash` switch allows to run chromium's bleeding edge, tip of Chromium architectural rework, so it is possible that bugs happen. Also, in this mode, chrome runs within the so called "mash" environment, a shell for Chromium-based apps to run into. This is an in-flux, and lots of stabilization work is expected in 2017.
 
 * This repository contains other patches to run `chrome` in standard mode and `content_shell`. These patches are unlikely to be upstreamed as they do not follow the approach desired by Google. However, they remain useful for testing purpose. Here are some commands:
 ```
@@ -122,7 +122,7 @@ saveenv
 # content_shell (accelerated rendering)
 /usr/bin/chromium/content_shell --ozone-plaform=wayland --no-sandbox --in-process-gpu
 # chrome (software rendering)
-/usr/bin/chromium/chrome --ozone-plaform=wayland --user-data-dir=/tmp --no-sandbox
+/usr/bin/google-chrome
 # chrome (accelerated rendering)
-/usr/bin/chromium/chrome --ozone-plaform=wayland --user-data-dir=/tmp --no-sandbox --in-process-gpu
+/usr/bin/google-chrome --in-process-gpu
 ```
