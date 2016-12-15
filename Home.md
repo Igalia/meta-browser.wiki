@@ -118,9 +118,9 @@ The `--mash` switch allows to run chromium's bleeding edge, tip of Chromium arch
 * This repository contains other patches to run `chrome` in standard mode and `content_shell`. These patches are unlikely to be upstreamed as they do not follow the approach desired by Google. However, they remain useful for testing purpose. Here are some commands:
 ```
 # content_shell (software rendering):
-/usr/bin/chromium/content_shell --ozone-plaform=wayland --no-sandbox
+/usr/bin/chromium/content_shell --ozone-plaform=wayland
 # content_shell (accelerated rendering)
-/usr/bin/chromium/content_shell --ozone-plaform=wayland --no-sandbox --in-process-gpu
+/usr/bin/chromium/content_shell --ozone-plaform=wayland --in-process-gpu
 # chrome (software rendering)
 /usr/bin/google-chrome
 # chrome (accelerated rendering)
