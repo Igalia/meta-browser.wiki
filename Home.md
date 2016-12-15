@@ -87,7 +87,7 @@ sudo tar xfj build/tmp/deploy/images/m3ulcb/agl-demo-platform-m3ulcb.tar.bz2 -C 
 
 * Copy Kernel Image and Device Tree Blob file into `/mnt/boot/`
 ```
-sudo cp build/tmp/deploy/images/m3ulcb/I mage-r8a7796-m3ulcb.dtb /mnt/boot/
+sudo cp build/tmp/deploy/images/m3ulcb/Image-r8a7796-m3ulcb.dtb /mnt/boot/
 ```
 
 * Sync and umount:
