@@ -4,8 +4,8 @@
 * Place the zip files in `$HOME/Downloads` (or `$XDG_DOWNLOAD_DIR`) so it looks like this:
 ```
 $ ls -l ~/Downloads/R-Car_Gen3_Series_Evaluation_Software_Package_*
--rw-r--r-- 1 clopez clopez 4619796 Nov 25 16:05 /home/igalia/clopez/Downloads/R-Car_Gen3_Series_Evaluation_Software_Package_for_Linux-20160906.zip
--rw-r--r-- 1 clopez clopez 2570119 Nov 25 16:05 /home/igalia/clopez/Downloads/R-Car_Gen3_Series_Evaluation_Software_Package_of_Linux_Drivers-20160906.zip
+-rw-r--r-- 1 msisov msisov 4668616 May 12 12:18 /home/msisov/Downloads/R-Car_Gen3_Series_Evaluation_Software_Package_for_Linux-20170427.zip
+-rw-r--r-- 1 msisov msisov 2823636 May 12 12:19 /home/msisov/Downloads/R-Car_Gen3_Series_Evaluation_Software_Package_of_Linux_Drivers-20170427.zip
 ```
 
 * Download the [AGL sources](https://wiki.automotivelinux.org/agl-distro/source-code). For R-Car Gen3, be sure to use the master branch.
@@ -111,14 +111,6 @@ saveenv
 
 * (Re)boot your board. Once AGL & weston are started and chromium installed, open a terminal and launch chromium with the following command:
 ```
-google-chrome --mash
+google-chrome --mus --no-sandbox
 ```
-The `--mash` switch allows to run chromium's bleeding edge, tip of Chromium architectural rework, so it is possible that bugs happen. Also, in this mode, chrome runs within the so called "mash" environment, a shell for Chromium-based apps to run into. This is an in-flux, and lots of stabilization work is expected in 2017.
-
-* This repository contains other patches to run `chrome` in standard mode and `content_shell`. These patches are unlikely to be upstreamed as they do not follow the approach desired by Google. However, they remain useful for testing purpose. Here are some commands:
-```
-/usr/bin/chromium/content_shell # content_shell (software rendering)
-/usr/bin/chromium/content_shell --in-process-gpu # content_shell (accelerated rendering)
-google-chrome # chrome (software rendering)
-google-chrome --in-process-gpu # chrome (accelerated rendering)
-```
+The '--mus' switch allows to run Chromium's bleeding edge architectural rework. Also, in this mode, chrome runs in the so called "external window mode", which means that all the windows are controlled by a host window manager. This is an in-flux, and lots of stabilization work is expected in 2017.
