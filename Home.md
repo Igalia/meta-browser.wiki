@@ -111,8 +111,8 @@ saveenv
 
 * (Re)boot your board. 
 * Once the board is up and running, open a terminal and change shell type from `ivi-shell` to `desktop-shell` in `/etc/xdg/weston/weston.ini` and reboot.
-* Once AGL & weston are started and chromium installed, open a terminal and launch chromium with the following command:
+* Once AGL & weston are started, open a terminal and launch chromium with the following command:
 ```
-google-chrome --mus --no-sandbox
+/usr/bin/chromium/chrome --mus --no-sandbox
 ```
 The '--mus' switch allows to run Chromium's bleeding edge architectural rework. Also, in this mode, chrome runs in the so called "external window mode", which means that all the windows are controlled by a host window manager. This is an in-flux, and lots of stabilization work is expected in 2017.
