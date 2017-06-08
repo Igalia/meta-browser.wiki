@@ -30,7 +30,7 @@ it from [Igalia's server](https://tmp.igalia.com/chromium-tarballs/gn).
 ```
   bitbake chromium
 ```
-  You can also append `chromium` to the image by setting 'IMAGE_INSTALL_append = " chromium" ' in your `local.conf` and rebuild `agl-demo-platform` so that chromium is installed by default.
+  You can also append `chromium` to the image by setting `IMAGE_INSTALL_append = " chromium"` in your `local.conf` and rebuild `agl-demo-platform` so that chromium is installed by default.
 
 # Installation
 Instructions below are based on the [AGL doc for M2](https://wiki.automotivelinux.org/start/building_for_the_renesas_r-car_m2) and on the [elinux documentation for Gen3](http://www.elinux.org/R-Car/Boards/Yocto-Gen3#How_to_prepare_and_boot_from_eMMC.2FSD_card).
