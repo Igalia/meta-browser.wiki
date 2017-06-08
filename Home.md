@@ -109,7 +109,9 @@ editenv bootcmd
 saveenv
 ```
 
-* (Re)boot your board. Once AGL & weston are started and chromium installed, open a terminal and launch chromium with the following command:
+* (Re)boot your board. 
+* Once the board is up and running, open a terminal and change shell type from 'ivi-shell' to 'desktop-shell' in '/etc/xdg/weston/weston.ini' and reboot.
+* Once AGL & weston are started and chromium installed, open a terminal and launch chromium with the following command:
 ```
 google-chrome --mus --no-sandbox
 ```
