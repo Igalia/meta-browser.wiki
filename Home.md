@@ -25,11 +25,11 @@ it from [Igalia's server](https://tmp.igalia.com/chromium-tarballs/gn).
   Warning: the `gn` binary included in the `depot_tools` repository is just a thin python wrapper to the actual `gn` executable, be sure to use the one contained in the Chromium source instead.
 
 * Set `PACKAGECONFIG_pn-chromium` to `use-egl wayland disable-api-keys-info-bar` in your `local.conf`. 
-Starting from `ozone/wayland/64.0.3274.0.r517731` branch, `PACKAGECONFIG_pn-chromium-ozone-igalia` must be set to `use-egl wayland` instead. `proprietary-codecs` can be useful to handle media as well.
+Starting from `ozone/wayland/64.0.3274.0.r517731` branch, `PACKAGECONFIG_pn-chromium-ozone-wayland` must be set to `use-egl wayland` instead. `proprietary-codecs` can be useful to handle media as well.
 
 * You can now build chromium:
 ```
-  bitbake chromium or bitbake chromium-ozone-igalia starting from `ozone/wayland/64.0.3274.0.r517731` branch
+  bitbake chromium or bitbake chromium-ozone-wayland starting from `ozone/wayland/64.0.3274.0.r517731` branch
 ```
   You can also append `chromium` to the image by setting `IMAGE_INSTALL_append = " chromium"` in your `local.conf` and rebuild `agl-demo-platform` so that chromium is installed by default.
 
