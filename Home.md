@@ -8,7 +8,7 @@ $ ls -l ~/Downloads/R-Car_Gen3_Series_Evaluation_Software_Package_*
 -rw-r--r-- 1 msisov msisov 2823636 May 12 12:19 /home/msisov/Downloads/R-Car_Gen3_Series_Evaluation_Software_Package_of_Linux_Drivers-20170427.zip
 ```
 
-* Download the [AGL sources](https://wiki.automotivelinux.org/agl-distro/source-code). For R-Car Gen3, be sure to use the master branch.
+* Download the [AGL sources](https://wiki.automotivelinux.org/agl-distro/source-code). For R-Car Gen3, be sure to use the master branch or Grumpy Guppy 7.0.2 branch.
 * After all the sources are downloaded (``repo init && repo sync``), initialize the environment and configuration. For example, for RCar-M3:
 ```
 source meta-agl/scripts/aglsetup.sh -m m3ulcb agl-demo agl-devel
@@ -18,23 +18,19 @@ source meta-agl/scripts/aglsetup.sh -m m3ulcb agl-demo agl-devel
 ```
 bitbake agl-demo-platform
 ```
+
 * After you have checked it can build the base demo fine, then add ``meta-browser`` and ``meta-openembedded/meta-gnome`` to the ``BBLAYERS`` variable of your `bblayers.conf`.
 
-* Set `CHROMIUM_GN_PATH` in your `local.conf` file to point to the directory containing the `gn` executable. For example, if you have downloaded [chromium source](https://chromium.googlesource.com/chromium/src/+/master/docs/linux_build_instructions.md) it's `/your/chromium/src/buildtools/linux64/`. Alternatively, you can download
-it from [Igalia's server](https://tmp.igalia.com/chromium-tarballs/gn).
-  Warning: the `gn` binary included in the `depot_tools` repository is just a thin python wrapper to the actual `gn` executable, be sure to use the one contained in the Chromium source instead.
-
-* Set `PACKAGECONFIG_pn-chromium` to `use-egl wayland disable-api-keys-info-bar` in your `local.conf`. 
-Starting from `ozone/wayland/64.0.3274.0.r517731` branch, `PACKAGECONFIG_pn-chromium-ozone-wayland` must be set to `use-egl wayland` instead. `proprietary-codecs` can be useful to handle media as well.
+* To handle media, set `PACKAGECONFIG_pn-chromium-ozone-wayland` to `proprietary-codecs`.
 
 * You can now build chromium:
 ```
-  bitbake chromium or bitbake chromium-ozone-wayland starting from `ozone/wayland/64.0.3274.0.r517731` branch
+  bitbake chromium-ozone-wayland
 ```
-  You can also append `chromium` to the image by setting `IMAGE_INSTALL_append = " chromium"` in your `local.conf` and rebuild `agl-demo-platform` so that chromium is installed by default.
+  You can also append `chromium-ozone-wayland` to the image by setting `IMAGE_INSTALL_append = " chromium-ozone-wayland"` in your `local.conf` and rebuild `agl-demo-platform` so that chromium is installed by default.
 
 # Installation
-Instructions below are based on the [AGL doc for M2](https://wiki.automotivelinux.org/start/building_for_the_renesas_r-car_m2) and on the [elinux documentation for Gen3](http://www.elinux.org/R-Car/Boards/Yocto-Gen3#How_to_prepare_and_boot_from_eMMC.2FSD_card).
+Instructions below are based on the [AGL doc for M3/H3](https://docs.automotivelinux.org/docs/en/guppy/getting_started/reference/getting-started/machines/renesas.html) and on the [elinux documentation for Gen3](http://www.elinux.org/R-Car/Boards/Yocto-Gen3#How_to_prepare_and_boot_from_eMMC.2FSD_card).
 
 * Find your microSD card with `dmesg` and format it with fdisk:
 ```
@@ -60,11 +56,11 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-* Create a new ext3 partition:
+* Create a new ext4 partition:
 ```
-sudo mkfs.ext3 /dev/YOURSDCARD1
+sudo mkfs.ext4 /dev/YOURSDCARD1
 mke2fs 1.42.12 (29-Aug-2014)
-/dev/sdb1 contains a ext3 file system
+/dev/sdb1 contains a ext4 file system
 	last mounted on / on Mon Dec  5 13:53:59 2016
 Proceed anyway? (y,n) y
 Creating filesystem with 7814912 4k blocks and 1954064 inodes
@@ -78,17 +74,12 @@ Creating journal (32768 blocks): done
 Writing superblocks and filesystem accounting information: done   
 ```
 
-* Mount this partition on your host to any directory (say `/mnt/`):
+* Keep the SD-Card unmount and write the image to that:
 ```
-sudo mount /dev/YOURSDCARD1 /mnt
-```
-
-* Unpack AGL files onto the microSD card:
-```
-sudo tar xfj build/tmp/deploy/images/m3ulcb/agl-demo-platform-m3ulcb.tar.bz2 -C /mnt/
+xzcat ./agl-demo-platform-m3ulcb.wic.xz | sudo dd of=$SDCARD bs=4M
 ```
 
-* Copy Kernel Image and Device Tree Blob file into `/mnt/boot/`
+* Mount the SD-Card and copy Kernel Image and Device Tree Blob file into `/mnt/boot/`
 ```
 sudo cp build/tmp/deploy/images/m3ulcb/Image-r8a7796-m3ulcb.dtb /mnt/boot/
 ```
@@ -102,18 +93,16 @@ sudo umount /mnt/
 
 * Perform the various connection of your R-Car M3 (see [elinux](http://www.elinux.org/R-Car/Boards/M3SK) and [this video](https://vimeo.com/194030827) for some help)
 
-* For the first boot, the R-Car will try and perform a network boot and you'll need to change the default boot sequence. Connect the "CPLD debug" port to your computer. Connect to the shell with `sudo screen /dev/ttyUSB0 38400`, press the power button of the R-Car M3 and immediately any key to interrupt the default boot. In the U-boot shell, configure the boot sequence as follows (again, be careful that the `/boot/` paths correspond to what is on your microSD card):
+* For the first boot, the R-Car M3 will try and perform a network boot and you MAY need to change the default boot sequence. If the device boots normally, skip this section. Otherwise, connect the "CPLD debug" port to your computer. Connect to the shell with `sudo screen /dev/ttyUSB0 38400`, press the power button of the R-Car M3 and immediately any key to interrupt the default boot. In the U-boot shell, configure the boot sequence as follows (again, be careful that the `/boot/` paths correspond to what is on your microSD card):
 ```
-setenv bootargs 'rw root=/dev/mmcblk1p1 rootfstype=ext3 rootwait'
-editenv bootcmd
-  ext2load mmc 0:1 0x48080000 /boot/Image; ext2load mmc 0:1 0x48000000 /boot/Image-r8a7796-m3ulcb.dtb; booti 0x48080000 - 0x48000000
-saveenv
+setenv bootargs console=ttySC0,115200 ignore_loglevel vmalloc=384M video=HDMI-A-1:1920x1080-32@60 root=/dev/mmcblk1p1 rw rootfstype=ext4 rootwait rootdelay=2 setenv bootcmd run load_ker\; run load_dtb\; booti 0x48080000 - 0x48000000 setenv load_ker ext4load mmc 0:1 0x48080000 /boot/Image
+
+setenv load_dtb ext4load mmc 0:1 0x48000000 /boot/Image-r8a7796-m3ulcb.dtb
 ```
 
 * (Re)boot your board. 
 * Once the board is up and running, open a terminal and change shell type from `ivi-shell` to `desktop-shell` in `/etc/xdg/weston/weston.ini` and reboot.
 * Once AGL & weston are started, open a terminal and launch chromium with the following command:
 ```
-/usr/bin/chromium/chrome --mus --no-sandbox
+google-chrome
 ```
-The '--mus' switch allows to run Chromium's bleeding edge architectural rework. Also, in this mode, chrome runs in the so called "external window mode", which means that all the windows are controlled by a host window manager. This is an in-flux, and lots of stabilization work is expected in 2017.
