@@ -93,7 +93,7 @@ sudo umount /mnt/
 
 * Perform the various connection of your R-Car M3 (see [elinux](http://www.elinux.org/R-Car/Boards/M3SK) and [this video](https://vimeo.com/194030827) for some help)
 
-* For the first boot, the R-Car M3 will try and perform a network boot and you MAY need to change the default boot sequence. If the device boots normally, skip this section. Otherwise, connect the "CPLD debug" port to your computer. Connect to the shell with `sudo screen /dev/ttyUSB0 38400`, press the power button of the R-Car M3 and immediately any key to interrupt the default boot. In the U-boot shell, configure the boot sequence as follows (again, be careful that the `/boot/` paths correspond to what is on your microSD card):
+* For the first boot, the R-Car M3 will try and perform a network boot and you MAY need to change the default boot sequence. If the device boots normally, skip this section. Otherwise, connect the "CPLD debug" port to your computer. Connect to the shell with `sudo screen /dev/ttyUSB0 115200`, press the power button of the R-Car M3 and immediately any key to interrupt the default boot. In the U-boot shell, configure the boot sequence as follows (again, be careful that the `/boot/` paths correspond to what is on your microSD card):
 ```
 setenv bootargs console=ttySC0,115200 ignore_loglevel vmalloc=384M video=HDMI-A-1:1920x1080-32@60 root=/dev/mmcblk1p1 rw rootfstype=ext4 rootwait rootdelay=2 setenv bootcmd run load_ker\; run load_dtb\; booti 0x48080000 - 0x48000000 setenv load_ker ext4load mmc 0:1 0x48080000 /boot/Image
 
